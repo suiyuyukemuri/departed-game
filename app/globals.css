@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F5F5F5;
+  --foreground: #000000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #F5F5F5;
+    --foreground: #000000;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+/* ダークモードでもライトテーマを維持 */
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: light;
+  }
+}
+
+@layer components {
+  /* アメコミ風ボタン */
+  .comic-button {
+    @apply bg-comic-yellow text-comic-black font-heading font-black text-xl px-8 py-4 rounded-lg;
+    @apply border-4 border-comic-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    @apply transition-all duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+    @apply hover:bg-yellow-400;
+  }
+
+  .comic-button-blue {
+    @apply bg-justice-blue text-white font-heading font-black text-xl px-8 py-4 rounded-lg;
+    @apply border-4 border-comic-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    @apply transition-all duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+    @apply hover:bg-blue-600;
+  }
+
+  .comic-button-red {
+    @apply bg-hero-red text-white font-heading font-black text-xl px-8 py-4 rounded-lg;
+    @apply border-4 border-comic-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)];
+    @apply transition-all duration-100 active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)];
+    @apply hover:bg-red-600;
+  }
+
+  /* 見出し用テキストエフェクト */
+  .comic-heading {
+    @apply font-heading font-black text-comic-black;
+    text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  /* 大きな見出し */
+  .comic-title {
+    @apply font-heading font-black text-6xl md:text-8xl text-comic-black;
+    text-shadow: 6px 6px 0px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* スクロールバー非表示 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
